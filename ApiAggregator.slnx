@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ApiAggregator.Api/ApiAggregator.Api.csproj" />
+    <Project Path="src/ApiAggregator.AppHost/ApiAggregator.AppHost.csproj" />
+    <Project Path="src/ApiAggregator.Application/ApiAggregator.Application.csproj" />
+    <Project Path="src/ApiAggregator.Infrastructure/ApiAggregator.Infrastructure.csproj" />
+    <Project Path="src/ApiAggregator.ServiceDefaults/ApiAggregator.ServiceDefaults.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ApiAggregator.IntegrationTests/ApiAggregator.IntegrationTests.csproj" />
+    <Project Path="tests/ApiAggregator.UnitTests/ApiAggregator.UnitTests.csproj" />
+  </Folder>
+</Solution>
