@@ -2,10 +2,12 @@ using ApiAggregator.Api.Contracts;
 using ApiAggregator.Application.Abstractions;
 using ApiAggregator.Application.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 
 namespace ApiAggregator.Api.Controllers;
 
 [ApiController]
+[Authorize]
 [Route("api/aggregation")]
 [Produces("application/json")]
 public sealed class AggregationController(IAggregationService aggregationService) : ControllerBase

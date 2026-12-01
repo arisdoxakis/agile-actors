@@ -11,15 +11,8 @@ var postgres = builder.AddPostgres("postgres")
 
 var db = postgres.AddDatabase("aggregatordb");
 
-// Secret - set once with:
-// dotnet user-secrets set "Parameters:newsapi-key" "<key>" --project src/ApiAggregator.AppHost
-var newsApiKey = builder.AddParameter("newsapi-key", secret: true);
-
 builder.AddDotnetProject("api", "../ApiAggregator.Api/ApiAggregator.Api.csproj")
        .WithReference(cache).WaitFor(cache)
-       .WithReference(db).WaitFor(db)
-       .WithEnvironment("ExternalApis__NewsApi__ApiKey", newsApiKey);
+       .WithReference(db).WaitFor(db);
 
 builder.Build().Run();
-
-// dotnet user-secrets set "Parameters:newsapi-key" "<your-key>" --project src/ApiAggregator.AppHost

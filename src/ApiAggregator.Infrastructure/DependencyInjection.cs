@@ -9,6 +9,10 @@ using ApiAggregator.Infrastructure.Statistics;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using ApiAggregator.Infrastructure.Auth;
+using ApiAggregator.Infrastructure.Persistence;
+using ApiAggregator.Infrastructure.Entities;
+using Microsoft.AspNetCore.Identity;
 
 namespace ApiAggregator.Infrastructure;
 
@@ -25,11 +29,24 @@ public static class DependencyInjection
         // Statistics - singleton: one shared store for the whole app.
         services.AddSingleton<IStatisticsStore, InMemoryStatisticsStore>();
 
+        services.AddHostedService<PerformanceAnomalyDetector>();
+
         // External APIs - adding a new one = one line here.
         services.AddExternalApi<OpenMeteoClient, OpenMeteoOptions>(OpenMeteoClient.SourceName, OpenMeteoOptions.SectionName, configuration);
         services.AddExternalApi<GitHubClient, GitHubOptions>(GitHubClient.SourceName, GitHubOptions.SectionName, configuration);
         services.AddExternalApi<HackerNewsClient, HackerNewsOptions>(HackerNewsClient.SourceName, HackerNewsOptions.SectionName, configuration);
         services.AddExternalApi<NewsApiClient, NewsApiOptions>(NewsApiClient.SourceName, NewsApiOptions.SectionName, configuration);
+
+        // Auth & persistence - AppDbContext itself is registered in the Api by Aspire (AddNpgsqlDbContext).
+        services.AddOptions<JwtOptions>()
+                .Bind(configuration.GetSection(JwtOptions.SectionName))
+                .ValidateDataAnnotations()
+                .ValidateOnStart();
+
+        services.Configure<DemoUserOptions>(configuration.GetSection(DemoUserOptions.SectionName));
+        services.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
+        services.AddScoped<IAuthService, AuthService>();
+        services.AddHostedService<DatabaseInitializer>();
 
         return services;
     }
